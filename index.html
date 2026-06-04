@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief de Identidad de Marca – Huevos Azules</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --verde: #3B6D11;
+    --verde-med: #639922;
+    --verde-claro: #97C459;
+    --verde-pale: #EAF3DE;
+    --azul: #1B4F8A;
+    --azul-pale: #E6F1FB;
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --border: #ddd;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .page-header {
+    background: var(--verde);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+  .page-header .egg { font-size: 2.5rem; margin-bottom: .5rem; }
+  .page-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    color: var(--verde-pale);
+    margin-bottom: .4rem;
+    line-height: 1.2;
+  }
+  .page-header p { font-size: .85rem; color: #b8d87a; }
+
+  .container { max-width: 740px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  .progress-wrap { margin-bottom: 2rem; }
+  .progress-bar { background: #e0e0d6; border-radius: 99px; height: 7px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--verde-claro); border-radius: 99px; transition: width .4s ease; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: .78rem; color: var(--text-muted); margin-top: 6px; }
+
+  .section { display: none; animation: fadeIn .3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--verde-pale); color: var(--verde);
+    border: 1px solid #c0dd97; border-radius: 99px;
+    font-size: .72rem; font-weight: 600; padding: 3px 10px;
+    margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 1.45rem; color: var(--text); margin-bottom: .4rem; }
+  .section-desc {
+    font-size: .88rem; color: var(--text-muted); line-height: 1.7;
+    border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem;
+  }
+
+  .field-group { margin-bottom: 1.25rem; }
+  .field-label { font-size: .88rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 3px; }
+  .field-hint { font-size: .78rem; color: var(--text-muted); margin-bottom: 6px; line-height: 1.5; }
+
+  input[type="text"], textarea, select {
+    width: 100%; padding: 10px 13px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: .88rem; color: var(--text);
+    background: var(--white); outline: none; transition: border-color .15s;
+  }
+  input[type="text"]:focus, textarea:focus { border-color: var(--verde-claro); }
+  textarea { min-height: 80px; resize: vertical; }
+
+  .opt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
+  .opt-btn {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 12px; font-size: .82rem; cursor: pointer;
+    background: var(--white); color: var(--text); text-align: left;
+    font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 8px;
+    transition: all .15s; line-height: 1.3;
+  }
+  .opt-btn:hover { border-color: var(--verde-claro); background: var(--verde-pale); color: var(--verde); }
+  .opt-btn.sel { border-color: var(--verde); background: var(--verde-pale); color: var(--verde); font-weight: 600; }
+  .opt-btn .ico { font-size: 1.1rem; flex-shrink: 0; }
+
+  .color-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; padding-bottom: 18px; }
+  .swatch {
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: all .15s; position: relative; flex-shrink: 0;
+  }
+  .swatch.sel { border-color: #333; transform: scale(1.18); }
+  .swatch-label {
+    position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%);
+    font-size: .65rem; white-space: nowrap; color: var(--text-muted); font-family: 'DM Sans',sans-serif;
+  }
+
+  .info-box {
+    background: var(--azul-pale); border-left: 4px solid var(--azul);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 14px; font-size: .82rem; color: #1B4F8A; line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .nav-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); gap: 12px;
+  }
+  .nav-dots { display: flex; gap: 5px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #ddd; transition: all .2s; }
+  .dot.active { background: var(--verde); width: 18px; border-radius: 3px; }
+  .dot.done { background: var(--verde-claro); }
+
+  .btn {
+    padding: 10px 20px; border-radius: var(--radius); font-size: .88rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all .15s;
+    border: 1px solid var(--border); background: var(--white); color: var(--text);
+  }
+  .btn:hover { background: #f0f0ec; }
+  .btn:disabled { opacity: .35; cursor: default; pointer-events: none; }
+  .btn-primary { background: var(--verde); color: var(--verde-pale); border-color: var(--verde); }
+  .btn-primary:hover { background: #2d5509; }
+
+  .summary-block { margin-bottom: 1.5rem; }
+  .summary-heading {
+    font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--text-muted); border-bottom: 1px solid var(--border);
+    padding-bottom: 6px; margin-bottom: 8px;
+  }
+  .summary-row {
+    display: flex; gap: 12px; padding: 7px 0; font-size: .83rem;
+    border-bottom: 1px solid #f0f0ec; align-items: flex-start;
+  }
+  .summary-key { color: var(--text-muted); min-width: 145px; flex-shrink: 0; }
+  .summary-val { color: var(--text); line-height: 1.5; }
+
+  .export-btn {
+    display: block; width: 100%; padding: 13px;
+    background: var(--verde); color: var(--verde-pale); border: none;
+    border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center;
+    margin-top: 1.25rem; transition: background .15s;
+  }
+  .export-btn:hover { background: #2d5509; }
+
+  .print-btn {
+    display: block; width: 100%; padding: 11px;
+    background: var(--white); color: var(--verde); border: 1.5px solid var(--verde);
+    border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; font-weight: 600; cursor: pointer; text-align: center;
+    margin-top: .6rem; transition: all .15s;
+  }
+  .print-btn:hover { background: var(--verde-pale); }
+
+  .completion-banner {
+    background: var(--verde-pale); border: 1px solid var(--verde-claro);
+    border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+    font-size: .88rem; color: var(--verde); line-height: 1.6;
+  }
+
+  @media (max-width: 540px) {
+    .opt-grid { grid-template-columns: 1fr 1fr; }
+    .summary-row { flex-direction: column; gap: 2px; }
+    .summary-key { min-width: unset; font-weight: 600; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="egg">🥚</div>
+  <h1>Brief de Identidad de Marca</h1>
+  <p>Asociación de mujeres campesinas · Huevos azules · Manual corporativo</p>
+</div>
+
+<div class="container">
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:12%"></div></div>
+    <div class="progress-meta"><span id="plabel">Sección 1 de 7</span><span id="ppct">12%</span></div>
+  </div>
+
+  <div class="section active" id="s1">
+    <div class="section-badge">🌱 Identidad</div>
+    <h2 class="section-title">¿Quiénes son ustedes?</h2>
+    <p class="section-desc">Antes de crear cualquier logo o color, necesitamos conocer bien a la asociación. Respondan con sus propias palabras, sin preocuparse por si suena "bonito".</p>
+    <div class="field-group">
+      <label class="field-label">Nombre actual o propuesto de la asociación</label>
+      <div class="field-hint">Si ya tienen nombre, escríbanlo. Si no, palabras que les gustaría que aparecieran.</div>
+      <input type="text" id="f_nombre" placeholder="Ej: Asociación Mujeres del Campo Unidas">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Municipio o vereda donde están ubicadas</label>
+      <input type="text" id="f_ubicacion" placeholder="Ej: Vereda La Esperanza, Cartago, Valle del Cauca">
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Cuántas mujeres conforman la asociación?</label>
+      <input type="text" id="f_integrantes" placeholder="Ej: 12 mujeres">
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Cuánto tiempo llevan trabajando juntas?</label>
+      <input type="text" id="f_tiempo" placeholder="Ej: 3 años, desde 2021">
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Cómo nació la asociación? Cuéntenlo brevemente.</label>
+      <textarea id="f_historia" placeholder="Ej: Nos reunimos porque queríamos vender mejor los huevos de nuestras gallinas araucanas y apoyarnos entre vecinas..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Tienen NIT, RUT o están en proceso de formalizarse?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'legal')" data-v="si_nit"><span class="ico">🏢</span> Sí, tenemos NIT</button>
+        <button class="opt-btn" onclick="tog(this,'legal')" data-v="proceso"><span class="ico">⏳</span> En proceso</button>
+        <button class="opt-btn" onclick="tog(this,'legal')" data-v="no"><span class="ico">✖️</span> Todavía no</button>
+        <button class="opt-btn" onclick="tog(this,'legal')" data-v="no_sabe"><span class="ico">❓</span> No sabemos</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-badge">🥚 El producto</div>
+    <h2 class="section-title">Los huevos azules</h2>
+    <p class="section-desc">El producto es el corazón de la marca. Queremos entender qué hace especiales a estos huevos y cómo se producen.</p>
+    <div class="info-box">
+      <strong>¿Por qué los huevos son azules?</strong><br>
+      Las gallinas araucanas o mapuches producen huevos de cáscara azulada o verdosa de manera natural. Esto los hace únicos y muy atractivos para compradores que buscan algo diferente y especial.
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Qué raza de gallina produce sus huevos?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'raza')" data-v="araucana"><span class="ico">🐔</span> Araucana</button>
+        <button class="opt-btn" onclick="tog(this,'raza')" data-v="mapuche"><span class="ico">🐔</span> Mapuche</button>
+        <button class="opt-btn" onclick="tog(this,'raza')" data-v="mixta"><span class="ico">🐔</span> Mixta / cruce</button>
+        <button class="opt-btn" onclick="tog(this,'raza')" data-v="no_sabe"><span class="ico">🐔</span> No estamos seguras</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Cómo crían sus gallinas?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'cria')" data-v="libre"><span class="ico">🌿</span> Campo abierto / libre</button>
+        <button class="opt-btn" onclick="tog(this,'cria')" data-v="semilibre"><span class="ico">🌱</span> Semilibertad</button>
+        <button class="opt-btn" onclick="tog(this,'cria')" data-v="galpones"><span class="ico">🏠</span> Galpones</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Usan algún producto o práctica especial en la cría?</label>
+      <div class="field-hint">Alimentación propia, plantas medicinales, prácticas ancestrales, sin antibióticos, etc.</div>
+      <textarea id="f_practicas" placeholder="Ej: Las alimentamos con maíz propio, no usamos antibióticos, les damos hierbas del monte..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Qué diferencia sus huevos de un huevo normal del supermercado?</label>
+      <div class="field-hint">Esta es la pregunta más importante. Escríbanlo como se lo explicarían a un vecino.</div>
+      <textarea id="f_diferencia" placeholder="Ej: Son más frescos, la yema es más amarilla, las gallinas viven felices, el color azul es completamente natural..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Cuántos huevos producen por semana o mes aproximadamente?</label>
+      <input type="text" id="f_produccion" placeholder="Ej: 200 huevos por semana entre todas">
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Tienen o quieren tener certificaciones?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="togM(this,'cert')" data-v="organico"><span class="ico">🌿</span> Orgánico / agroecológico</button>
+        <button class="opt-btn" onclick="togM(this,'cert')" data-v="invima"><span class="ico">📋</span> INVIMA / sanitario</button>
+        <button class="opt-btn" onclick="togM(this,'cert')" data-v="ninguna"><span class="ico">✖️</span> Ninguna aún</button>
+        <button class="opt-btn" onclick="togM(this,'cert')" data-v="tramite"><span class="ico">⏳</span> En trámite</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-badge">🎯 Mercado</div>
+    <h2 class="section-title">¿A quién le venden?</h2>
+    <p class="section-desc">Entender a los clientes actuales y potenciales es clave para crear una marca que realmente conecte.</p>
+    <div class="field-group">
+      <label class="field-label">¿Dónde venden actualmente sus huevos? (pueden elegir varios)</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="togM(this,'venta')" data-v="plaza"><span class="ico">🏪</span> Plaza de mercado</button>
+        <button class="opt-btn" onclick="togM(this,'venta')" data-v="puerta"><span class="ico">🚪</span> Puerta a puerta</button>
+        <button class="opt-btn" onclick="togM(this,'venta')" data-v="tiendas"><span class="ico">🛍️</span> Tiendas / graneros</button>
+        <button class="opt-btn" onclick="togM(this,'venta')" data-v="restaurantes"><span class="ico">🍳</span> Restaurantes</button>
+        <button class="opt-btn" onclick="togM(this,'venta')" data-v="whatsapp"><span class="ico">📱</span> WhatsApp / redes</button>
+        <button class="opt-btn" onclick="togM(this,'venta')" data-v="vozavoz"><span class="ico">🗣️</span> Voz a voz</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Quién les compra más? Descríbanlo.</label>
+      <div class="field-hint">Edad aproximada, si son familias, personas solas, negocios, qué buscan.</div>
+      <textarea id="f_clientes" placeholder="Ej: Amas de casa de 35-55 años, familias con niños, personas que buscan algo natural y saludable..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿A qué precio venden la cubeta o docena actualmente?</label>
+      <input type="text" id="f_precio" placeholder="Ej: Cubeta de 30 a $18.000, docena a $9.000">
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿En qué zona o ciudad quieren vender en el futuro?</label>
+      <textarea id="f_expansion" placeholder="Ej: Queremos llegar a Cali, Pereira, o incluso exportar a otros países..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Conocen alguna competencia directa?</label>
+      <div class="field-hint">Otras personas o empresas que vendan huevos azules o huevos "especiales" en su zona.</div>
+      <textarea id="f_competencia" placeholder="Ej: Hay una señora en el mercado que vende huevos araucanos, pero sin marca ni empaque especial..."></textarea>
+    </div>
+  </div>
+
+  <div class="section" id="s4">
+    <div class="section-badge">❤️ Propósito</div>
+    <h2 class="section-title">¿Para qué existe la asociación?</h2>
+    <p class="section-desc">Esta es la sección más importante del manual de marca. Define el "alma" de la organización. No hay respuestas buenas ni malas.</p>
+    <div class="field-group">
+      <label class="field-label">¿Cuál es el sueño grande de la asociación? (misión)</label>
+      <div class="field-hint">¿Qué quieren lograr en 5 o 10 años? No tienen que usar términos técnicos.</div>
+      <textarea id="f_mision" placeholder="Ej: Queremos que nuestras familias vivan mejor con lo que producimos, y que la gente valore el trabajo del campo..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Qué valores guían su trabajo diario? (pueden elegir varios)</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="honestidad"><span class="ico">🤝</span> Honestidad</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="solidaridad"><span class="ico">👥</span> Solidaridad</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="territorio"><span class="ico">📍</span> Amor al territorio</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="familia"><span class="ico">🏡</span> Familia</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="naturaleza"><span class="ico">🌳</span> Cuidado del ambiente</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="tradicion"><span class="ico">🌿</span> Tradición / ancestralidad</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="empoder"><span class="ico">👑</span> Empoderamiento femenino</button>
+        <button class="opt-btn" onclick="togM(this,'valores')" data-v="calidad"><span class="ico">⭐</span> Calidad</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Si la asociación fuera una persona, ¿cómo sería?</label>
+      <div class="field-hint">Esto nos ayuda a definir la "personalidad de marca". Sea creativa, no hay respuesta incorrecta.</div>
+      <textarea id="f_personalidad" placeholder="Ej: Sería una mujer fuerte, alegre, trabajadora, que habla con confianza y sabe lo que vale su trabajo..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Qué palabras NO quieren que asocien con su marca?</label>
+      <textarea id="f_no" placeholder="Ej: No queremos que nos vean como pobres, ni como algo barato o de poca calidad..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Tienen alguna frase, dicho o lema que usen entre ustedes?</label>
+      <div class="field-hint">A veces las mejores frases de marca nacen de los dichos propios.</div>
+      <textarea id="f_lema_propio" placeholder="Ej: Siempre decimos 'del nido a tu mesa' o 'lo que da la tierra no falla'..."></textarea>
+    </div>
+  </div>
+
+  <div class="section" id="s5">
+    <div class="section-badge">🎨 Identidad visual</div>
+    <h2 class="section-title">¿Cómo quieren que se vea la marca?</h2>
+    <p class="section-desc">Aquí exploramos colores, formas y estilos visuales. No se preocupen por saber de diseño, solo sigan su instinto.</p>
+    <div class="field-group">
+      <label class="field-label">¿Qué colores les gustan o representan su trabajo? (pueden elegir varios)</label>
+      <div class="color-grid">
+        <div class="swatch" style="background:#87CEEB" onclick="togC(this,'azul_cielo')" title="Azul cielo"><span class="swatch-label">Azul cielo</span></div>
+        <div class="swatch" style="background:#1B4F8A" onclick="togC(this,'azul_oscuro')" title="Azul oscuro"><span class="swatch-label">Azul oscuro</span></div>
+        <div class="swatch" style="background:#4A7C3F" onclick="togC(this,'verde_campo')" title="Verde campo"><span class="swatch-label">Verde campo</span></div>
+        <div class="swatch" style="background:#A8D5A2" onclick="togC(this,'verde_claro')" title="Verde claro"><span class="swatch-label">Verde claro</span></div>
+        <div class="swatch" style="background:#A0522D" onclick="togC(this,'tierra')" title="Tierra"><span class="swatch-label">Tierra</span></div>
+        <div class="swatch" style="background:#F5C518" onclick="togC(this,'yema')" title="Yema"><span class="swatch-label">Yema</span></div>
+        <div class="swatch" style="background:#E8834C" onclick="togC(this,'amanecer')" title="Amanecer"><span class="swatch-label">Amanecer</span></div>
+        <div class="swatch" style="background:#F5F0E8;border:2px solid #ddd" onclick="togC(this,'crema')" title="Crema"><span class="swatch-label">Crema</span></div>
+        <div class="swatch" style="background:#C0392B" onclick="togC(this,'rojo')" title="Rojo"><span class="swatch-label">Rojo</span></div>
+        <div class="swatch" style="background:#6C3483" onclick="togC(this,'morado')" title="Morado"><span class="swatch-label">Morado</span></div>
+        <div class="swatch" style="background:#2C2C2C" onclick="togC(this,'negro')" title="Negro"><span class="swatch-label">Negro</span></div>
+        <div class="swatch" style="background:#FFFFFF;border:2px solid #ccc" onclick="togC(this,'blanco')" title="Blanco"><span class="swatch-label">Blanco</span></div>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:1.75rem">
+      <label class="field-label">¿Qué estilo visual les atrae más?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'estilo')" data-v="rustico"><span class="ico">🪵</span> Rústico / artesanal</button>
+        <button class="opt-btn" onclick="tog(this,'estilo')" data-v="natural"><span class="ico">🍃</span> Natural / orgánico</button>
+        <button class="opt-btn" onclick="tog(this,'estilo')" data-v="moderno"><span class="ico">◻️</span> Moderno / limpio</button>
+        <button class="opt-btn" onclick="tog(this,'estilo')" data-v="tradicional"><span class="ico">⭐</span> Tradicional / folklórico</button>
+        <button class="opt-btn" onclick="tog(this,'estilo')" data-v="premium"><span class="ico">💎</span> Elegante / premium</button>
+        <button class="opt-btn" onclick="tog(this,'estilo')" data-v="alegre"><span class="ico">😊</span> Alegre / colorido</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Hay alguna marca, logo o diseño que les guste como referencia?</label>
+      <div class="field-hint">Puede ser de cualquier tipo de producto. Lo que cuenta es que visualmente les llame la atención.</div>
+      <textarea id="f_refvis" placeholder="Ej: Nos gusta como se ve la marca Café de Colombia, o los empaques artesanales que venden en las ferias campesinas..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Tienen idea de nombre comercial o eslogan para la marca?</label>
+      <div class="field-hint">Puede ser diferente al nombre de la asociación. Algo corto, memorable y fácil de decir.</div>
+      <textarea id="f_slogan" placeholder="Ej: Huevos del Nido, Azul del Campo, Del Monte a tu Mesa, Nidos del Valle..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Tienen fotos o imágenes que representen su trabajo? Descríbanlas.</label>
+      <div class="field-hint">Esto nos ayuda a entender qué tipo de fotografía tendría la marca.</div>
+      <textarea id="f_fotos" placeholder="Ej: Tenemos fotos de las gallinas en el campo, de las mujeres recogiendo huevos, de los atardeceres en la vereda..."></textarea>
+    </div>
+  </div>
+
+  <div class="section" id="s6">
+    <div class="section-badge">📱 Comunicación</div>
+    <h2 class="section-title">¿Cómo van a hablar con sus clientes?</h2>
+    <p class="section-desc">Esta sección define el tono de voz y los canales de la marca. Es clave para la página web y para las redes sociales.</p>
+    <div class="field-group">
+      <label class="field-label">¿Cómo habla la asociación normalmente con sus clientes?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'tono')" data-v="cercano"><span class="ico">💛</span> Cercano y cálido</button>
+        <button class="opt-btn" onclick="tog(this,'tono')" data-v="formal"><span class="ico">💼</span> Formal y serio</button>
+        <button class="opt-btn" onclick="tog(this,'tono')" data-v="alegre"><span class="ico">😄</span> Alegre y divertido</button>
+        <button class="opt-btn" onclick="tog(this,'tono')" data-v="educativo"><span class="ico">📚</span> Informativo / educativo</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿En qué redes o canales están o quieren estar? (pueden elegir varios)</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="togM(this,'redes')" data-v="whatsapp"><span class="ico">💬</span> WhatsApp Business</button>
+        <button class="opt-btn" onclick="togM(this,'redes')" data-v="facebook"><span class="ico">📘</span> Facebook</button>
+        <button class="opt-btn" onclick="togM(this,'redes')" data-v="instagram"><span class="ico">📷</span> Instagram</button>
+        <button class="opt-btn" onclick="togM(this,'redes')" data-v="tiktok"><span class="ico">🎵</span> TikTok</button>
+        <button class="opt-btn" onclick="togM(this,'redes')" data-v="web"><span class="ico">🌐</span> Página web</button>
+        <button class="opt-btn" onclick="togM(this,'redes')" data-v="ninguna"><span class="ico">✖️</span> Ninguna aún</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Alguien de la asociación maneja redes sociales?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'rexp')" data-v="si"><span class="ico">✅</span> Sí, hay una encargada</button>
+        <button class="opt-btn" onclick="tog(this,'rexp')" data-v="algo"><span class="ico">🔸</span> Algo, pero poco</button>
+        <button class="opt-btn" onclick="tog(this,'rexp')" data-v="no"><span class="ico">❌</span> No, necesitamos aprender</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Qué tipo de contenido quieren publicar? (pueden elegir varios)</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="togM(this,'cont')" data-v="fotos"><span class="ico">📸</span> Fotos del producto</button>
+        <button class="opt-btn" onclick="togM(this,'cont')" data-v="campo"><span class="ico">🌳</span> Vida en el campo</button>
+        <button class="opt-btn" onclick="togM(this,'cont')" data-v="recetas"><span class="ico">🍳</span> Recetas con los huevos</button>
+        <button class="opt-btn" onclick="togM(this,'cont')" data-v="testim"><span class="ico">💬</span> Testimonios de clientes</button>
+        <button class="opt-btn" onclick="togM(this,'cont')" data-v="detras"><span class="ico">🎬</span> Detrás de cámaras</button>
+        <button class="opt-btn" onclick="togM(this,'cont')" data-v="educ"><span class="ico">📖</span> Beneficios / educativo</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Con qué frecuencia podrían publicar contenido?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'freq')" data-v="diario"><span class="ico">📅</span> Todos los días</button>
+        <button class="opt-btn" onclick="tog(this,'freq')" data-v="veces"><span class="ico">📅</span> 2-3 veces por semana</button>
+        <button class="opt-btn" onclick="tog(this,'freq')" data-v="semanal"><span class="ico">📅</span> Una vez por semana</button>
+        <button class="opt-btn" onclick="tog(this,'freq')" data-v="esporadico"><span class="ico">📅</span> Cuando podamos</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s7">
+    <div class="section-badge">📦 Empaque y metas</div>
+    <h2 class="section-title">Empaque, distribución y expectativas</h2>
+    <p class="section-desc">Últimas preguntas antes de generar el resumen completo del brief de marca.</p>
+    <div class="field-group">
+      <label class="field-label">¿En qué empacan o venden los huevos actualmente?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'emp')" data-v="plastico"><span class="ico">📦</span> Cubeta de plástico</button>
+        <button class="opt-btn" onclick="tog(this,'emp')" data-v="carton"><span class="ico">📦</span> Cubeta de cartón</button>
+        <button class="opt-btn" onclick="tog(this,'emp')" data-v="canasto"><span class="ico">🧺</span> Canastos / sin empaque</button>
+        <button class="opt-btn" onclick="tog(this,'emp')" data-v="otro"><span class="ico">🛍️</span> Otro</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Estarían interesadas en tener un empaque con diseño propio (marca)?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'emp_marca')" data-v="urgente"><span class="ico">⭐</span> Sí, es urgente</button>
+        <button class="opt-btn" onclick="tog(this,'emp_marca')" data-v="futuro"><span class="ico">⏳</span> Sí, a futuro</button>
+        <button class="opt-btn" onclick="tog(this,'emp_marca')" data-v="costo"><span class="ico">💰</span> Depende del costo</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Hacen entregas a domicilio o el cliente recoge?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'entrega')" data-v="domicilio"><span class="ico">🚗</span> Entregamos a domicilio</button>
+        <button class="opt-btn" onclick="tog(this,'entrega')" data-v="punto"><span class="ico">🏪</span> Punto de venta</button>
+        <button class="opt-btn" onclick="tog(this,'entrega')" data-v="ambos"><span class="ico">🔄</span> Ambas formas</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Qué esperan del proceso de creación de marca?</label>
+      <div class="field-hint">¿Qué resultado las haría sentir que valió la pena todo el esfuerzo?</div>
+      <textarea id="f_expect" placeholder="Ej: Queremos que la gente nos reconozca, que nuestros huevos tengan un empaque bonito y poder venderlos a mejor precio..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Tienen presupuesto estimado para la parte de diseño y web?</label>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="tog(this,'ppto')" data-v="menos500"><span class="ico">💵</span> Menos de $500.000</button>
+        <button class="opt-btn" onclick="tog(this,'ppto')" data-v="500a2m"><span class="ico">💵</span> $500K – $2.000.000</button>
+        <button class="opt-btn" onclick="tog(this,'ppto')" data-v="mas2m"><span class="ico">💵</span> Más de $2.000.000</button>
+        <button class="opt-btn" onclick="tog(this,'ppto')" data-v="no_se"><span class="ico">❓</span> No sabemos aún</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Hay alguna fecha importante o plazo que deban cumplir?</label>
+      <div class="field-hint">Ferias, eventos, lanzamientos, etc.</div>
+      <input type="text" id="f_plazo" placeholder="Ej: Queremos estar listas para la Feria Agropecuaria de octubre">
+    </div>
+    <div class="field-group">
+      <label class="field-label">¿Algo más que quieran agregar?</label>
+      <textarea id="f_adicional" placeholder="Cualquier cosa importante que no preguntamos y que crean que debemos saber..."></textarea>
+    </div>
+  </div>
+
+  <div class="section" id="s_r">
+    <div class="section-badge">✅ Completado</div>
+    <h2 class="section-title">Resumen del brief de marca</h2>
+    <div class="completion-banner">
+      🎉 <strong>¡Cuestionario completado!</strong> Aquí está toda la información recopilada. Revísenla y descárguenla para compartir con el equipo de diseño. Este documento es la base para construir el manual corporativo de su marca.
+    </div>
+    <div id="r_content"></div>
+    <button class="export-btn" onclick="exportar()">⬇️ Descargar resumen completo (.txt)</button>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn" id="bp" onclick="mov(-1)" disabled>← Anterior</button>
+    <div class="nav-dots" id="dots"></div>
+    <button class="btn btn-primary" id="bn" onclick="mov(1)">Siguiente →</button>
+  </div>
+
+</div>
+
+<script>
+const T=7; let cur=1;
+const sel={}; const col={};
+
+function tog(b,g){
+  document.querySelectorAll('[data-g="'+g+'"]').forEach(x=>x.classList.remove('sel'));
+  b.dataset.g=g; b.classList.add('sel'); sel[g]=b.dataset.v;
+}
+function togM(b,g){
+  b.dataset.g=g; b.classList.toggle('sel');
+  if(!sel[g])sel[g]=[];
+  const v=b.dataset.v;
+  if(b.classList.contains('sel')){if(!sel[g].includes(v))sel[g].push(v);}
+  else sel[g]=sel[g].filter(x=>x!==v);
+}
+function togC(el,n){
+  el.classList.toggle('sel'); col[n]=el.classList.contains('sel');
+}
+function gv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function gs(k){const v=sel[k];if(!v)return'—';if(Array.isArray(v))return v.length?v.join(', '):'—';return v;}
+function gc(){const s=Object.keys(col).filter(k=>col[k]);return s.length?s.join(', '):'—';}
+
+function mov(d){
+  const prevId = cur<=T ? 's'+cur : 's_r';
+  document.getElementById(prevId).classList.remove('active');
+  cur+=d;
+  if(cur>T){
+    document.getElementById('s_r').classList.add('active');
+    buildResumen();
+    document.getElementById('bn').disabled=true;
+    document.getElementById('bp').disabled=false;
+    document.getElementById('pbar').style.width='100%';
+    document.getElementById('plabel').textContent='Brief completado';
+    document.getElementById('ppct').textContent='100%';
+    updDots(T+1); return;
+  }
+  if(cur<1)cur=1;
+  document.getElementById('s'+cur).classList.add('active');
+  const pct=Math.round(cur/(T+1)*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('plabel').textContent='Sección '+cur+' de '+T;
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('bp').disabled=cur<=1;
+  document.getElementById('bn').disabled=false;
+  document.getElementById('bn').textContent=cur===T?'Ver resumen ✓':'Siguiente →';
+  updDots(cur);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updDots(c){
+  const d=document.getElementById('dots'); d.innerHTML='';
+  for(let i=1;i<=T+1;i++){
+    const el=document.createElement('div');
+    el.className='dot'+(i===c?' active':i<c?' done':'');
+    d.appendChild(el);
+  }
+}
+
+function buildResumen(){
+  const secs=[
+    {t:'1. Identidad de la asociación',rows:[
+      ['Nombre propuesto',gv('f_nombre')],['Ubicación',gv('f_ubicacion')],
+      ['N.º de integrantes',gv('f_integrantes')],['Tiempo juntas',gv('f_tiempo')],
+      ['Historia de origen',gv('f_historia')],['Estado legal',gs('legal')]
+    ]},
+    {t:'2. El producto — Huevos azules',rows:[
+      ['Raza de gallina',gs('raza')],['Tipo de crianza',gs('cria')],
+      ['Prácticas especiales',gv('f_practicas')],['Diferenciación clave',gv('f_diferencia')],
+      ['Producción estimada',gv('f_produccion')],['Certificaciones',gs('cert')]
+    ]},
+    {t:'3. Mercado y clientes',rows:[
+      ['Canales de venta actuales',gs('venta')],['Perfil del cliente',gv('f_clientes')],
+      ['Precio actual',gv('f_precio')],['Expansión deseada',gv('f_expansion')],
+      ['Competencia identificada',gv('f_competencia')]
+    ]},
+    {t:'4. Propósito y valores',rows:[
+      ['Misión / sueño',gv('f_mision')],['Valores seleccionados',gs('valores')],
+      ['Personalidad de marca',gv('f_personalidad')],['Lo que NO quieren',gv('f_no')],
+      ['Lema o frase propia',gv('f_lema_propio')]
+    ]},
+    {t:'5. Identidad visual',rows:[
+      ['Colores preferidos',gc()],['Estilo visual',gs('estilo')],
+      ['Referencias visuales',gv('f_refvis')],['Nombre / eslogan propuesto',gv('f_slogan')],
+      ['Fotos disponibles',gv('f_fotos')]
+    ]},
+    {t:'6. Comunicación y redes',rows:[
+      ['Tono de voz',gs('tono')],['Canales deseados',gs('redes')],
+      ['Experiencia en redes',gs('rexp')],['Tipo de contenido',gs('cont')],
+      ['Frecuencia de publicación',gs('freq')]
+    ]},
+    {t:'7. Empaque, distribución y metas',rows:[
+      ['Empaque actual',gs('emp')],['Interés en empaque de marca',gs('emp_marca')],
+      ['Modalidad de entrega',gs('entrega')],['Expectativas del proyecto',gv('f_expect')],
+      ['Presupuesto estimado',gs('ppto')],['Plazos importantes',gv('f_plazo')],
+      ['Comentarios adicionales',gv('f_adicional')]
+    ]}
+  ];
+  let h='';
+  secs.forEach(s=>{
+    h+='<div class="summary-block"><div class="summary-heading">'+s.t+'</div>';
+    s.rows.forEach(([k,v])=>{
+      h+='<div class="summary-row"><span class="summary-key">'+k+'</span><span class="summary-val">'+(v||'—')+'</span></div>';
+    });
+    h+='</div>';
+  });
+  document.getElementById('r_content').innerHTML=h;
+}
+
+function exportar(){
+  const ls=[];
+  ls.push('BRIEF DE IDENTIDAD DE MARCA');
+  ls.push('ASOCIACIÓN DE MUJERES CAMPESINAS / HUEVOS AZULES');
+  ls.push('='.repeat(60));
+  ls.push('Generado el: '+new Date().toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'}));
+  ls.push('');
+  document.querySelectorAll('.summary-block').forEach(s=>{
+    ls.push(s.querySelector('.summary-heading').textContent.toUpperCase());
+    ls.push('-'.repeat(40));
+    s.querySelectorAll('.summary-row').forEach(r=>{
+      const k=r.querySelector('.summary-key').textContent;
+      const v=r.querySelector('.summary-val').textContent;
+      ls.push(k.padEnd(25)+': '+v);
+    });
+    ls.push('');
+  });
+  ls.push('='.repeat(60));
+  ls.push('Este documento es la base para el manual de identidad corporativa.');
+  ls.push('Próximos pasos: Conceptualización de marca → Diseño de logo →');
+  ls.push('Manual corporativo → Diseño de empaque → Página web');
+  const b=new Blob([ls.join('\n')],{type:'text/plain;charset=utf-8'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');
+  a.href=u; a.download='brief-marca-huevos-azules.txt'; a.click();
+  URL.revokeObjectURL(u);
+}
+
+updDots(1);
+</script>
+</body>
+</html>
